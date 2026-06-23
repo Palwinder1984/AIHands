@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+
+  # ── Ollama (local LLM server) ───────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: faqbot-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU support (comment out if no NVIDIA GPU)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # ── SQL Server ──────────────────────────────────────────────────────────────
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: faqbot-sql
+    environment:
+      SA_PASSWORD: "FaqBot_Dev_2024!"
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P "FaqBot_Dev_2024!" -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ── Redis (L2 cache) ────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: faqbot-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # ── FAQ Bot API ─────────────────────────────────────────────────────────────
+  faqbot-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: faqbot-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Ollama__BaseUrl: http://ollama:11434
+      ConnectionStrings__DefaultConnection: >
+        Server=sqlserver,1433;Database=FaqBotDb;
+        User Id=SA;Password=FaqBot_Dev_2024!;
+        TrustServerCertificate=True;
+      ConnectionStrings__Redis: redis:6379
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  sql_data:
+  redis_data:

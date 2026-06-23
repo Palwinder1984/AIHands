@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "question": "How do I reset my password?",
+    "answer": "To reset your password, click 'Forgot Password' on the login page, enter your email address, and follow the instructions sent to your inbox. The reset link expires in 24 hours.",
+    "category": "Account"
+  },
+  {
+    "id": 2,
+    "question": "What payment methods do you accept?",
+    "answer": "We accept Visa, MasterCard, American Express, PayPal, and bank transfers. All transactions are secured with SSL encryption.",
+    "category": "Billing"
+  },
+  {
+    "id": 3,
+    "question": "How long does shipping take?",
+    "answer": "Standard shipping takes 5–7 business days. Express shipping is available for 2–3 business days at an additional cost. International orders typically take 10–14 business days.",
+    "category": "Shipping"
+  },
+  {
+    "id": 4,
+    "question": "Can I cancel my subscription?",
+    "answer": "Yes, you can cancel your subscription at any time from your Account Settings page. Your access continues until the end of the current billing period.",
+    "category": "Billing"
+  },
+  {
+    "id": 5,
+    "question": "How do I contact customer support?",
+    "answer": "You can reach our support team via live chat (Mon–Fri, 9am–6pm EST), email at support@example.com, or by calling 1-800-EXAMPLE. Response time is typically within 24 hours.",
+    "category": "Support"
+  },
+  {
+    "id": 6,
+    "question": "What is your refund policy?",
+    "answer": "We offer a 30-day money-back guarantee on all purchases. To request a refund, contact support with your order number. Refunds are processed within 5–10 business days.",
+    "category": "Billing"
+  },
+  {
+    "id": 7,
+    "question": "How do I update my billing information?",
+    "answer": "Go to Account Settings > Billing, click 'Update Payment Method', and enter your new card details. Changes take effect immediately for the next billing cycle.",
+    "category": "Billing"
+  },
+  {
+    "id": 8,
+    "question": "Is my data secure?",
+    "answer": "We use AES-256 encryption for data at rest and TLS 1.3 for data in transit. We are SOC 2 Type II certified and comply with GDPR and CCPA regulations.",
+    "category": "Security"
+  },
+  {
+    "id": 9,
+    "question": "How do I enable two-factor authentication?",
+    "answer": "Navigate to Account Settings > Security > Two-Factor Authentication. You can use an authenticator app (recommended) or receive codes via SMS. We support Google Authenticator and Authy.",
+    "category": "Security"
+  },
+  {
+    "id": 10,
+    "question": "What browsers are supported?",
+    "answer": "We support the latest two versions of Chrome, Firefox, Safari, and Edge. Internet Explorer is not supported. For the best experience, we recommend Chrome or Firefox.",
+    "category": "Technical"
+  },
+  {
+    "id": 11,
+    "question": "How do I export my data?",
+    "answer": "Go to Account Settings > Privacy > Export Data. You can export in CSV, JSON, or PDF format. Large exports may take up to 24 hours and will be emailed to you.",
+    "category": "Account"
+  },
+  {
+    "id": 12,
+    "question": "Can I use the service on mobile?",
+    "answer": "Yes! We have native apps for iOS (App Store) and Android (Google Play). The web app is also fully responsive and works on all modern mobile browsers.",
+    "category": "Technical"
+  },
+  {
+    "id": 13,
+    "question": "How do I change my email address?",
+    "answer": "Go to Account Settings > Profile > Email Address. Enter your new email and confirm with your password. A verification link will be sent to both your old and new email addresses.",
+    "category": "Account"
+  },
+  {
+    "id": 14,
+    "question": "What happens if my payment fails?",
+    "answer": "If a payment fails, we retry it 3 times over 7 days. You will receive email notifications. If all retries fail, your account is downgraded to the free plan until payment is updated.",
+    "category": "Billing"
+  },
+  {
+    "id": 15,
+    "question": "How do I upgrade my plan?",
+    "answer": "Go to Account Settings > Subscription > Upgrade Plan. Choose your desired plan and confirm payment. The upgrade takes effect immediately and you are billed the prorated difference.",
+    "category": "Billing"
+  }
+]
